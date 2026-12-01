@@ -147,7 +147,8 @@ target_link_libraries(
         android
         # Cesium Native libraries
         Cesium3DTilesSelection
-        Cesium3DTilesContent
+        Cesium3DTiles
+        CesiumGltfConverters
         CesiumGltf
         CesiumGltfReader
         CesiumGltfContent

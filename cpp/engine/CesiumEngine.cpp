@@ -8,8 +8,7 @@
 
 #include <iostream>
 
-#include <Cesium3DTilesContent/registerAllTileContentTypes.h>
-#include <Cesium3DTilesSelection/BoundingVolume.h>
+#include <Cesium3DTiles/BoundingVolume.h>
 #include <Cesium3DTilesSelection/Tile.h>
 #include <Cesium3DTilesSelection/Tileset.h>
 #include <Cesium3DTilesSelection/TilesetExternals.h>
@@ -21,6 +20,7 @@
 #include <CesiumAsync/CachingAssetAccessor.h>
 #include <CesiumAsync/SqliteCache.h>
 #include <CesiumCurl/CurlAssetAccessor.h>
+#include <CesiumGltfConverters/registerAllConverterTypes.h>
 #include <CesiumRasterOverlays/IonRasterOverlay.h>
 #include <CesiumRasterOverlays/RasterOverlay.h>
 #include <CesiumUtility/CreditSystem.h>
@@ -63,7 +63,7 @@ CesiumEngine::CesiumEngine()
     : taskProcessor_(std::make_shared<TaskProcessor>(
           static_cast<uint32_t>(resolveTaskThreadCount(0)))),
       asyncSystem_(taskProcessor_) {
-  Cesium3DTilesContent::registerAllTileContentTypes();
+  CesiumGltfConverters::registerAllConverterTypes();
 }
 
 CesiumEngine::~CesiumEngine() { shutdown(); }
@@ -763,7 +763,7 @@ void CesiumEngine::updateFrame(double w, double h, FrameResult& result) {
       const auto* res = static_cast<const TileGPUResources*>(rc->getRenderResources());
       if (!res || res->primitives.empty()) continue;
       const CesiumGeospatial::BoundingRegion* region =
-          Cesium3DTilesSelection::getBoundingRegionFromBoundingVolume(tile->getBoundingVolume());
+          Cesium3DTiles::getBoundingRegionFromBoundingVolume(tile->getBoundingVolume());
       if (!region) continue;
       const auto& rect = region->getRectangle();
       ResidentTerrainTile entry;
@@ -852,7 +852,7 @@ void CesiumEngine::updateFrame(double w, double h, FrameResult& result) {
     glm::vec4 wmTileBounds(0.0f);
     const auto& bv = tile->getBoundingVolume();
     const CesiumGeospatial::BoundingRegion* bRegion =
-        Cesium3DTilesSelection::getBoundingRegionFromBoundingVolume(bv);
+        Cesium3DTiles::getBoundingRegionFromBoundingVolume(bv);
     if (bRegion) {
       const auto& rect = bRegion->getRectangle();
       wmTileBounds = glm::vec4(
@@ -997,7 +997,7 @@ void CesiumEngine::updateFrame(double w, double h, FrameResult& result) {
     glm::vec4 wmTileBounds(0.0f);
     const auto& bv = tile->getBoundingVolume();
     const CesiumGeospatial::BoundingRegion* bRegion =
-        Cesium3DTilesSelection::getBoundingRegionFromBoundingVolume(bv);
+        Cesium3DTiles::getBoundingRegionFromBoundingVolume(bv);
     if (bRegion) {
       const auto& rect = bRegion->getRectangle();
       wmTileBounds = glm::vec4(
